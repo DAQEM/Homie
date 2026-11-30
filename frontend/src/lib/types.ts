@@ -209,6 +209,7 @@ export interface WorldClockCity {
 export interface NodeSettings {
   layouts?: Record<string, ResponsiveRectOverride>;
   color?: string;
+  openInNewTab?: boolean;
   healthCheck?: boolean;
   healthIgnoreTLS?: boolean;
   location?: string;

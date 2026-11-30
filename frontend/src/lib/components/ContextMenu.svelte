@@ -118,7 +118,11 @@
         dashboard.closeContextMenu();
         if (target.node_type === "action" && target.url) {
             dashboard.recordAppLaunch(target.id);
-            window.open(target.url, "_blank", "noopener,noreferrer");
+            if (target.settings?.openInNewTab) {
+                window.open(target.url, "_blank", "noopener,noreferrer");
+            } else {
+                window.location.assign(target.url);
+            }
         } else if (target.node_type === "container") {
             dashboard.openFolderWithOrigin(target.id);
         }

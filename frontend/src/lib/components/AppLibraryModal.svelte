@@ -59,7 +59,11 @@
     function launchApp(node: DashboardNode) {
         dashboard.recordAppLaunch(node.id);
         if (node.url) {
-            window.open(node.url, "_blank", "noopener,noreferrer");
+            if (node.settings?.openInNewTab) {
+                window.open(node.url, "_blank", "noopener,noreferrer");
+            } else {
+                window.location.assign(node.url);
+            }
         }
         dashboard.closeAppLibrary();
     }

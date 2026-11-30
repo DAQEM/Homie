@@ -4,6 +4,7 @@
         Calendar,
         Clock,
         CloudSun,
+        ExternalLink,
         Folder,
         Globe,
         GripHorizontal,
@@ -542,6 +543,24 @@
     </div>
 {/snippet}
 
+{#snippet actionOpenInNewTabToggle()}
+    <div
+        class="ios-nested-surface px-3 py-2 rounded-xl flex items-center justify-between gap-3"
+    >
+        <label
+            class="flex items-center gap-2 text-xs text-white/85 cursor-pointer"
+        >
+            <input
+                type="checkbox"
+                bind:checked={dashboard.nodeModal.settings.openInNewTab}
+                class="accent-primary rounded"
+            />
+            <ExternalLink class="size-3.5 text-primary" />
+            <span>Open in New Tab</span>
+        </label>
+    </div>
+{/snippet}
+
 {#if dashboard.nodeModal.open}
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -742,6 +761,8 @@
 
                             {@render actionColorPicker()}
 
+                            {@render actionOpenInNewTabToggle()}
+
                             <div
                                 class="ios-nested-surface px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-3"
                             >
@@ -925,13 +946,15 @@
                                                 <option
                                                     value="C"
                                                     class="bg-[#181920]"
-                                                    >Celsius (°C)</option
                                                 >
+                                                    Celsius (°C)
+                                                </option>
                                                 <option
                                                     value="F"
                                                     class="bg-[#181920]"
-                                                    >Fahrenheit (°F)</option
                                                 >
+                                                    Fahrenheit (°F)
+                                                </option>
                                             </select>
                                         </label>
                                     {:else if dashboard.nodeModal.node_type === "todo"}
@@ -979,38 +1002,45 @@
                                                 <option
                                                     value="all"
                                                     class="bg-[#181920]"
-                                                    >All Open</option
                                                 >
+                                                    All Open
+                                                </option>
                                                 <option
                                                     value="today"
                                                     class="bg-[#181920]"
-                                                    >Today & Overdue</option
                                                 >
+                                                    Today & Overdue
+                                                </option>
                                                 <option
                                                     value="upcoming"
                                                     class="bg-[#181920]"
-                                                    >Next 7 Days</option
                                                 >
+                                                    Next 7 Days
+                                                </option>
                                                 <option
                                                     value="favorites"
                                                     class="bg-[#181920]"
-                                                    >Starred</option
                                                 >
+                                                    Starred
+                                                </option>
                                                 <option
                                                     value="high_priority"
                                                     class="bg-[#181920]"
-                                                    >High Priority</option
                                                 >
+                                                    High Priority
+                                                </option>
                                                 <option
                                                     value="project"
                                                     class="bg-[#181920]"
-                                                    >Project</option
                                                 >
+                                                    Project
+                                                </option>
                                                 <option
                                                     value="label"
                                                     class="bg-[#181920]"
-                                                    >Label</option
                                                 >
+                                                    Label
+                                                </option>
                                             </select>
                                         </label>
 
@@ -1325,6 +1355,8 @@
                 {#if dashboard.nodeModal.node_type === "action"}
                     {@render actionColorPicker()}
 
+                    {@render actionOpenInNewTabToggle()}
+
                     <div
                         class="ios-nested-surface px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2"
                     >
@@ -1407,8 +1439,9 @@
                 <div
                     class="flex justify-end gap-2 pt-3 border-t border-white/10"
                 >
-                    <Button variant="ghost" onclick={handleClose}>Cancel</Button
-                    >
+                    <Button variant="ghost" onclick={handleClose}>
+                        Cancel
+                    </Button>
                     <Button type="submit" variant="default">
                         {dashboard.nodeModal.mode === "create"
                             ? "Add"
