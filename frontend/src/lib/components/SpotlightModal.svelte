@@ -257,7 +257,15 @@
                         dashboard.recordAppLaunch(n.id);
                         dashboard.closeSpotlight();
                         if (n.url) {
-                            window.open(n.url, "_blank", "noopener,noreferrer");
+                            if (n.settings?.openInNewTab) {
+                                window.open(
+                                    n.url,
+                                    "_blank",
+                                    "noopener,noreferrer",
+                                );
+                            } else {
+                                window.location.assign(n.url);
+                            }
                         }
                     },
                 });
@@ -613,20 +621,22 @@
                 class="px-4 py-2 bg-black/25 border-t border-white/8 flex items-center justify-between text-[10.5px] text-white/45"
             >
                 <div class="flex items-center gap-3">
-                    <span
-                        ><strong class="text-white/70">↑↓</strong> Navigate</span
-                    >
+                    <span>
+                        <strong class="text-white/70">↑↓</strong> Navigate
+                    </span>
                     <span><strong class="text-white/70">↵</strong> Open</span>
-                    <span
-                        ><strong class="text-white/70">todo:</strong> Quick Vikunja
-                        Task</span
-                    >
+                    <span>
+                        <strong class="text-white/70">todo:</strong> Quick Vikunja
+                        Task
+                    </span>
                 </div>
-                <span
-                    >{historyBridgeReady ? "History Linked • " : ""}<strong
-                        class="text-white/70">⇧↵</strong
-                    > Web Search</span
-                >
+                <span>
+                    {historyBridgeReady ? "History Linked • " : ""}<strong
+                        class="text-white/70"
+                    >
+                        ⇧↵
+                    </strong> Web Search
+                </span>
             </div>
         </div>
     </div>

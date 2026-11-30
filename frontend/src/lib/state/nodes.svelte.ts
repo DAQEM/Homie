@@ -585,6 +585,7 @@ export class NodeController {
       height: 1,
       settings: {
         color: "",
+        openInNewTab: false,
         healthCheck: false,
         healthIgnoreTLS: false,
         location: "Amsterdam",

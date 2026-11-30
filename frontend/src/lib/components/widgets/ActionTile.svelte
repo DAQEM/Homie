@@ -20,6 +20,7 @@
     let hasCustomColor = $derived(Boolean(node.settings?.color?.trim()));
     let brandGradient = $derived(getNodeBrandGradient(node));
     let isMergeTarget = $derived(dashboard.folderMergeTargetId === node.id);
+    let openInNewTab = $derived(Boolean(node.settings?.openInNewTab));
 
     let health = $derived(
         node.settings?.healthCheck ? dashboard.getNodeHealth(node.id) : null,
@@ -53,8 +54,10 @@
 
 <a
     href={dashboard.isEditMode ? undefined : (node.url ?? "#")}
-    target={dashboard.isEditMode ? undefined : "_blank"}
-    rel="noopener noreferrer"
+    target={dashboard.isEditMode || !openInNewTab ? undefined : "_blank"}
+    rel={dashboard.isEditMode || !openInNewTab
+        ? undefined
+        : "noopener noreferrer"}
     title={healthTooltip || node.title}
     onclick={handleClick}
     class="group relative w-full h-full flex flex-col items-center {inDock
